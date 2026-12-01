@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" width="880" height="430">
 <title id="t">不同路径的 DP 表：每个格子只依赖上方和左方</title>
 <desc id="d">3 行 4 列的网格里，dp[i][j] 表示到达该格子的路径数。第一行和第一列都只有一条路，其余格子等于上方与左方之和，右下角 (2,3) 等于 4 加 6 得 10。因为依赖方向固定，按行主序从左到右、从上到下填表，所需状态一定已经算好。</desc>
 <rect width="880" height="430" rx="14" fill="#f9fcf9"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="t d" width="880" height="420">
 <title id="t">递归树：主定理比较每层的分解代价与合并代价</title>
 <desc id="d">递归式 T(n)=a·T(n/b)+f(n) 展开成一棵树：第 k 层有 aᵏ 个规模 n/bᵏ 的子问题，共 log_b n 层。把每层代价求和，哪一项增长最快就主导总代价——这正是主定理三种情况的来源。</desc>
 <rect width="880" height="420" rx="14" fill="#f9fcf9"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d"><title id="t">四种操作增长模型的量级对照</title><desc id="d">对于 n 为 4、8、16 和 32，对比 log2 n、n、n log2 n 与 n 平方的理论操作数量</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d" width="880" height="390"><title id="t">四种操作增长模型的量级对照</title><desc id="d">对于 n 为 4、8、16 和 32，对比 log2 n、n、n log2 n 与 n 平方的理论操作数量</desc>
 <rect width="880" height="390" rx="15" fill="#f9fcf9"/>
 <g font-family="system-ui,Arial,sans-serif"><text x="30" y="39" font-size="20" fill="#223f43" font-weight="700">输入扩大 8 倍，算法代价会如何变化？</text><text x="30" y="62" font-size="13" fill="#65767b">数字是理想化函数值，用于比较增长率，不是基准测试时间</text></g>
 <rect x="27" y="83" width="826" height="47" rx="8" fill="#e7f1ed"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d"><title id="t">单链表以引用组织顺序</title><desc id="d">A B C 的实际位置不连续，但各节点 next 引用使其形成顺序；从 head 沿箭头访问</desc><rect width="880" height="390" rx="14" fill="#f9fcf9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d" width="880" height="390"><title id="t">单链表以引用组织顺序</title><desc id="d">A B C 的实际位置不连续，但各节点 next 引用使其形成顺序；从 head 沿箭头访问</desc><rect width="880" height="390" rx="14" fill="#f9fcf9"/>
 <defs><marker id="a" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" orient="auto" refX="9" refY="5"><path d="M0 0L10 5L0 10Z" fill="#4e8e86"/></marker></defs>
 <g font-family="system-ui,Arial,sans-serif"><text x="28" y="42" font-size="21" fill="#203f44" font-weight="750">逻辑顺序由 next 决定，不能按地址排序</text><text x="28" y="66" font-size="13" fill="#596f72">离散分配是可能情形；内存地址是示意标签，而非真实 CPython 堆地址</text></g>
 <g font-family="system-ui,Arial,sans-serif"><rect x="30" y="168" width="108" height="54" rx="7" fill="#e2f3ee" stroke="#68a69d"/><text x="84" y="199" fill="#126967" font-size="18" text-anchor="middle" font-weight="700">head</text>

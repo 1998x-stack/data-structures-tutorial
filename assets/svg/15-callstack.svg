@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="t d" width="880" height="420">
 <title id="t">factorial(3) 的调用栈：先压栈再逐层出栈</title>
 <desc id="d">递归向下时依次压入 factorial(3)、factorial(2)、factorial(1)、factorial(0)，到达终止条件后开始返回：factorial(0)=1，factorial(1)=1×1=1，factorial(2)=2×1=2，factorial(3)=3×2=6。栈深等于未返回的调用层数。</desc>
 <rect width="880" height="420" rx="14" fill="#f9fcf9"/>

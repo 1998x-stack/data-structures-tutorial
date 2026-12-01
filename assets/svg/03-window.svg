@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d"><title id="t">不含重复字符的滑动窗口</title><desc id="d">字符串 abca 从左至右扫描，遇到最后一个a时旧窗口abc出现重复，左边界移动到b，从而新窗口bca无重复</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d" width="880" height="390"><title id="t">不含重复字符的滑动窗口</title><desc id="d">字符串 abca 从左至右扫描，遇到最后一个a时旧窗口abc出现重复，左边界移动到b，从而新窗口bca无重复</desc>
 <defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6c8c87"/></marker></defs>
 <rect width="880" height="390" rx="15" fill="#f9fcf9"/><g font-family="system-ui,Arial,sans-serif"><text x="28" y="38" font-size="20" font-weight="700" fill="#274749">维护不变量：窗口中没有重复字符</text><text x="28" y="61" font-size="13" fill="#63797b">右边界扩大窗口；新字符冲突时，移动左边界直到不变量重新成立</text></g>
 <g font-family="system-ui,Arial,sans-serif"><text x="32" y="112" font-size="15" font-weight="700" fill="#b66545">状态 A：读取第 4 个字符 a，形成重复</text>

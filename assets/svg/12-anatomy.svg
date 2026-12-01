@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d" width="880" height="400">
 <title id="t">图的顶点、边、路径、环、度与连通分量</title>
 <desc id="d">左侧是一个四点成环的无向连通分量：加粗青绿的路径 0→1→2 与闭合回路 0-1-2-3-0 分别标注，每个顶点度为 2。右侧是另一个只有一条边的连通分量，与左侧互不可达，说明整张图有两个连通分量。</desc>
 <rect width="880" height="400" rx="14" fill="#f9fcf9"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d"><title id="t">环形缓冲回绕示意</title><desc id="d">容量4的数组中出队 A 后重用索引0，按顺序加入 D 和 E 并让 rear 循环回到索引1</desc><rect width="880" height="390" rx="14" fill="#f9fcf9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d" width="880" height="390"><title id="t">环形缓冲回绕示意</title><desc id="d">容量4的数组中出队 A 后重用索引0，按顺序加入 D 和 E 并让 rear 循环回到索引1</desc><rect width="880" height="390" rx="14" fill="#f9fcf9"/>
 <defs><marker id="a" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3c8c84"/></marker></defs>
 <g font-family="system-ui,Arial,sans-serif"><text x="24" y="39" font-size="20" font-weight="750" fill="#254447">固定容量 = 4；队尾写入后取模回绕</text><text x="24" y="62" font-size="13" fill="#607777">队列 FIFO 顺序与环形数组的物理左右位置不是同一个概念</text></g>
 <g font-family="system-ui,Arial,sans-serif"><text x="28" y="105" font-size="16" font-weight="750" fill="#675a91">状态 A：弹出 A 后</text><text x="28" y="130" font-size="13" fill="#657877">front=1，rear=3，size=2</text>

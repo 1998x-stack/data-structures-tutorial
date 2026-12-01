@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" width="880" height="430">
 <title id="t">跳跃游戏：每一步维护最远可达下标</title>
 <desc id="d">数组 2,3,1,1,4 从下标 0 出发。每次在当前位置 i，若 i 不超过当前最远可达 reach 就更新 reach = max(reach, i+nums[i])。依次得到 reach 为 2、4、4、4、8，在 i=4 之前就已覆盖到终点下标 4，因此可以到达。</desc>
 <rect width="880" height="430" rx="14" fill="#f9fcf9"/>

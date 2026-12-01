@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" width="880" height="430">
 <title id="t">活动选择：按结束时间最早挑出最多不重叠区间</title>
 <desc id="d">11 个活动按结束时间排序后顺序尝试：选中 (1,4)，其结束时间为 4，此后跳过所有开始早于 4 的活动，再选 (5,7)、(8,11)、(12,14)，共 4 个互不重叠的活动。结束越早，留给后续的时间越多，所以这个贪心策略最优。</desc>
 <rect width="880" height="430" rx="14" fill="#f9fcf9"/>

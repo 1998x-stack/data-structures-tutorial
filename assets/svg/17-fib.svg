@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" width="880" height="430">
 <title id="t">斐波那契的递归树：重叠子问题被反复计算</title>
 <desc id="d">计算 fib(5) 展开成递归树，fib(3) 出现了两次、fib(2) 出现三次、fib(1) 出现两次，同一个子问题被重复求解。总节点数随 n 指数增长。把这些重复结果缓存下来，每个子问题只算一次，就把复杂度降到 O(n)。</desc>
 <rect width="880" height="430" rx="14" fill="#f9fcf9"/>

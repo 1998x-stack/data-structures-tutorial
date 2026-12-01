@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d"><title id="t">二叉搜索树的全子树区间约束</title><desc id="d">左侧合法二叉搜索树标出每棵子树允许的取值区间；右侧反例中节点6位于根5的左子树内却大于5，违反约束</desc><rect width="880" height="430" rx="14" fill="#f9fcf9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" width="880" height="430"><title id="t">二叉搜索树的全子树区间约束</title><desc id="d">左侧合法二叉搜索树标出每棵子树允许的取值区间；右侧反例中节点6位于根5的左子树内却大于5，违反约束</desc><rect width="880" height="430" rx="14" fill="#f9fcf9"/>
 <g font-family="system-ui,Arial,sans-serif"><text x="24" y="38" font-size="20" font-weight="750" fill="#234649">约束作用于整棵子树，而不只是直接孩子</text><text x="24" y="63" font-size="13" fill="#667a7d">节点 5 的左子树每个键都要 &lt; 5，右子树每个键都要 &gt; 5</text></g>
 <line x1="440" y1="86" x2="440" y2="404" stroke="#dce8e4" stroke-width="2" stroke-dasharray="6 7"/>
 <text x="24" y="104" font-size="15" font-weight="750" fill="#137976" font-family="system-ui,Arial,sans-serif">合法：全部后代都落在区间内</text>

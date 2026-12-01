@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d"><title id="t">三种数据组织方式</title><desc id="d">相同元素在数组中使用连续槽位、在链表中以指针串联、在哈希表中通过键映射到桶，支持的操作代价不同</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d" width="880" height="390"><title id="t">三种数据组织方式</title><desc id="d">相同元素在数组中使用连续槽位、在链表中以指针串联、在哈希表中通过键映射到桶，支持的操作代价不同</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#52716e"/></marker></defs>
 <rect width="880" height="390" rx="15" fill="#f9fcf9"/>
 <g font-family="system-ui,Arial,sans-serif" fill="#234248"><text x="32" y="36" font-weight="700" font-size="20">同样保存 A、B、C，结构为何改变查询方式？</text><text x="32" y="58" font-size="13" fill="#60777a">假设数组元素等宽；链表节点可分散；哈希函数将键映射到桶索引</text></g>

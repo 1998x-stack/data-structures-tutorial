@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d" width="880" height="400">
 <title id="t">归并排序的合并步骤：双指针线性扫描</title>
 <desc id="d">两个已排好序的序列 2,5,8 与 1,4,6 通过两个指针比较各自队首，较小者先写入输出，依次得到 1,2,4,5,6,8。每次只比较一次，合并 n 个元素共 O(n) 步；因为相等时优先取左序列，排序是稳定的。</desc>
 <rect width="880" height="400" rx="14" fill="#f9fcf9"/>

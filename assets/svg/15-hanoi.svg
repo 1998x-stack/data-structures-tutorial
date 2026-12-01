@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="t d" width="880" height="420">
 <title id="t">汉诺塔的递归分解：T(n) = 2T(n−1) + 1</title>
 <desc id="d">把 n 个圆盘从一根柱移到另一根，需要先把上面 n−1 个移到辅助柱（一个 T(n−1)），移动最大的圆盘一次（加 1），再把 n−1 个移到目标柱（又一个 T(n−1)）。展开这棵递归树得 T(n)=2ⁿ−1，三个圆盘对应 7 步。</desc>
 <rect width="880" height="420" rx="14" fill="#f9fcf9"/>

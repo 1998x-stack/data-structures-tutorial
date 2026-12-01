@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" width="880" height="430">
 <title id="t">Huffman 树：频率越小合并得越晚，编码越长</title>
 <desc id="d">对频率 5,9,12,13,16,45 用最小堆每次合并两个最小节点，得到一棵二叉树。左枝记 0、右枝记 1，则频率最高的 f 编码最短（1 位），最少的 a、b 编码最长（4 位）。带权路径长度 45×1+12×3+13×3+16×3+5×4+9×4 = 224，远小于定长 8 位的 800。</desc>
 <rect width="880" height="430" rx="14" fill="#f9fcf9"/>

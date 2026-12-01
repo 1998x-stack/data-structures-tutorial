@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" role="img" aria-labelledby="t d" width="880" height="480">
 <title id="t">同一张图的邻接表与邻接矩阵表示</title>
 <desc id="d">上方是顶点 0 到 3 的四边形无向图。左下用邻接表逐顶点列出邻居，空间与顶点数加边数成正比；右下用 4×4 邻接矩阵，1 表示存在边，查任意一条边是常数时间但空间随顶点数平方增长。</desc>
 <rect width="880" height="480" rx="14" fill="#f9fcf9"/>

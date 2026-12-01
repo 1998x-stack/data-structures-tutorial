@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" width="880" height="430">
 <title id="t">并查集：union 只是一次次改写 parent 指针</title>
 <desc id="d">parent 数组初始为 [0,1,2,3]，每个元素指向自己。union(0,1) 后 parent[1] 改成 0；union(2,3) 后 parent[3] 改成 2；union(1,2) 先找到 1 的根 0 和 2 的根 2，再把 parent[2] 改成 0。最终 [0,0,0,2]，整棵树以 0 为根。</desc>
 <rect width="880" height="430" rx="14" fill="#f9fcf9"/>

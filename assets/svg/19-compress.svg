@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" width="880" height="430">
 <title id="t">路径压缩：find 时把路径上的节点直接挂到根</title>
 <desc id="d">压缩前 3→2→1→0 是一条长链，find(3) 要向上走三步。压缩后 1、2、3 都直接指向根 0，树变成两层，之后任何查询都只需一步。压缩只在 find 时顺便完成，不额外增加复杂度。</desc>
 <rect width="880" height="430" rx="14" fill="#f9fcf9"/>

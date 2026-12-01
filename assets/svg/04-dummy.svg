@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d"><title id="t">dummy 哨兵统一删除头和删除中间节点</title><desc id="d">上方原链 dummy 到 A 到 B 到 C；下方删除 A 后 dummy 改指 B；所有删除都只重写前驱的 next</desc><rect width="880" height="390" rx="14" fill="#f9fcf9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d" width="880" height="390"><title id="t">dummy 哨兵统一删除头和删除中间节点</title><desc id="d">上方原链 dummy 到 A 到 B 到 C；下方删除 A 后 dummy 改指 B；所有删除都只重写前驱的 next</desc><rect width="880" height="390" rx="14" fill="#f9fcf9"/>
 <defs><marker id="a" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" orient="auto" refX="9" refY="5"><path d="M0 0L10 5L0 10Z" fill="#628f88"/></marker></defs>
 <g font-family="system-ui,Arial,sans-serif"><text x="28" y="40" font-size="21" font-weight="750" fill="#203f44">删除头节点，不需要专门修改全局 head</text><text x="28" y="62" font-size="13" fill="#627878">所有步骤都只写 prev.next = prev.next.next</text></g>
 <g font-family="system-ui,Arial,sans-serif"><text x="28" y="90" font-size="15" font-weight="700" fill="#46676c">初始：dummy → A → B → C</text>
