@@ -93,7 +93,7 @@
     return []</code></pre></section>
 <section id="vsdfs" class="article-section" aria-labelledby="heading-vsdfs"><span class="section-number">06 / 07</span><h2 id="heading-vsdfs">并查集 vs DFS/BFS</h2>
 <p>两种方法都能判断连通性，但适用场景不同：</p>
-<div class="table-scroll"><table><thead><tr><th>维度</th><th>并查集</th><th>DFS / BFS</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="并查集与 DFS、BFS 的适用场景"><thead><tr><th scope="col">维度</th><th scope="col">并查集</th><th scope="col">DFS / BFS</th></tr></thead><tbody>
 <tr><td>适合的场景</td><td>边会动态新增，且要反复查询</td><td>图给定不变，一次遍历</td></tr>
 <tr><td>单次查询</td><td>O(α(n))，近似常数（摊还）</td><td>O(n+m)，每次都要重扫</td></tr>
 <tr><td>空间</td><td>O(n)</td><td>O(n+m)，需要建邻接表</td></tr>

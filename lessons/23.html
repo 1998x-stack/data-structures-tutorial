@@ -31,7 +31,7 @@
 <section id="order" class="article-section" aria-labelledby="heading-order"><span class="section-number">02 / 07</span><h2 id="heading-order">按专题刷 vs 按频率刷</h2>
 <p>选“专题”还是“频率”，不是二选一，而是分阶段：<strong>早期按专题建立“问题模式 → 结构”的映射，后期按频率冲刺目标企业题库。</strong></p>
 <p>专题阶段的标心是：看到一道题，能在几秒内判断它属于哪个专题、该用哪种结构。以下顺序从数组到图逐步上升，后一个专题经常复用前一个专题的知识（对应本课程章节已在旁标注）。</p>
-<div class="table-scroll"><table><thead><tr><th>专题</th><th>核心套路</th><th>对应章节</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="按专题刷题的核心套路与对应章节"><thead><tr><th scope="col">专题</th><th scope="col">核心套路</th><th scope="col">对应章节</th></tr></thead><tbody>
 <tr><td>数组 &amp; 字符串</td><td>双指针、滑动窗口、前缀和</td><td><a href="03.html">03</a></td></tr>
 <tr><td>链表</td><td>反转、快慢指针、dummy 节点</td><td><a href="04.html">04</a></td></tr>
 <tr><td>栈 &amp; 队列</td><td>单调栈、单调队列</td><td><a href="05.html">05</a> / <a href="06.html">06</a></td></tr>
@@ -49,7 +49,7 @@
 <p>看题解是一项被严重低估的技能。“打开题目 → 想两分钟 → 看题解 → AC”会让人产生“我懂了”的错觉，实际上什么都没留下。</p>
 <p>把每次卡住限在<strong>一个固定时间内（例如 20 分钟，可自己调整）</strong>：这段时间里画图、试不同结构、写伪代码，即使最后没解出来，这段“挣扎”本身的训练价值也高于直接看答案。时限到了再去看题解。</p>
 <p>看题解不是看代码，而是看三样东西：</p>
-<div class="table-scroll"><table><thead><tr><th>看什么</th><th>为什么要看</th><th>要问自己的问题</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="看题解时要问自己的问题"><thead><tr><th scope="col">看什么</th><th scope="col">为什么要看</th><th scope="col">要问自己的问题</th></tr></thead><tbody>
 <tr><td>解题思路</td><td>思路才能应对变形题，代码只能应对原题</td><td>用了什么结构？为什么选它？核心洞察是什么？</td></tr>
 <tr><td>复杂度分析</td><td>面试几乎必问，不能只会写不会分析</td><td>时间/空间复杂度是多少？能优化吗？</td></tr>
 <tr><td>易错点</td><td>避免面试中重蹈覆辙</td><td>边界是什么？空输入、单元素、全重复、负数怎么处理？</td></tr>
@@ -58,7 +58,7 @@
 <div class="callout"><p>直接抄代码不仅学不到东西，还会形成一种“依赖别人写法”的习惯，长期会削弱自己解构问题的能力。</p></div></section>
 <section id="notebook" class="article-section" aria-labelledby="heading-notebook"><span class="section-number">04 / 07</span><h2 id="heading-notebook">错题本与间隔复习</h2>
 <p>错题本拉开差距的地方不在“记不记”，而在“记得有没有结构”。纯记题号没用，要记的是：<strong>为什么没做出来、这道题的核心洞察、以及可以举一反三的同类题。</strong></p>
-<div class="table-scroll"><table><thead><tr><th>字段</th><th>填写内容</th><th>示例</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="错题本的字段与填写示例"><thead><tr><th scope="col">字段</th><th scope="col">填写内容</th><th scope="col">示例</th></tr></thead><tbody>
 <tr><td>题目</td><td>题号 + 题名</td><td>206. 反转链表</td></tr>
 <tr><td>错误原因</td><td>为什么没做出来</td><td>递归的 base case 没想清楚</td></tr>
 <tr><td>关键 insight</td><td>这道题最核心的套路</td><td>递归反转：让 head.next.next 指回 head</td></tr>
@@ -108,7 +108,7 @@
     head.next = None       # 断开旧指针，避免成环
     return new_head</code></pre>
 <p>迭代额外空间 O(1)，递归额外空间 O(n)——这是调用栈的深度，链表很长时有栈溢出风险。两种写法都要会，而且都要能当场写对。掌握它们后，下面这些题只是在“反转哪一段”上做文章：</p>
-<div class="table-scroll"><table><thead><tr><th>题号</th><th>与反转链表的关系</th><th>额外技巧</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="由反转链表派生出的题目"><thead><tr><th scope="col">题号</th><th scope="col">与反转链表的关系</th><th scope="col">额外技巧</th></tr></thead><tbody>
 <tr><td>92 反转链表 II</td><td>反转区间 [left, right]</td><td>先找到 left 的前驱，记住区间前后的边界</td></tr>
 <tr><td>25 K 个一组翻转</td><td>按组做区间反转</td><td>先判断剩余是否够 K 个，再反转</td></tr>
 <tr><td>24 两两交换</td><td>K=2 的特例</td><td>递归写法很简洁</td></tr>
@@ -117,7 +117,7 @@
 </tbody></table></div></section>
 <section id="difficulty" class="article-section" aria-labelledby="heading-difficulty"><span class="section-number">07 / 07</span><h2 id="heading-difficulty">按难度分层</h2>
 <p>不同难度有不同的训练目的，刷题目标也要分层。下面的题数仅供<strong>教学示意</strong>（不同基础的人差异很大，不是硬指标），真正值得注意的是比例：<strong>中等题才是绝对主体</strong>，面试中遇到困难题的概率远低于中等题。</p>
-<div class="table-scroll"><table><thead><tr><th>难度</th><th>训练目的</th><th>典型代表</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="按难度分层的训练目的"><thead><tr><th scope="col">难度</th><th scope="col">训练目的</th><th scope="col">典型代表</th></tr></thead><tbody>
 <tr><td>简单</td><td>建立信心、熟悉基础 API 与输入输出</td><td>两数之和、反转链表</td></tr>
 <tr><td>中等</td><td>核心训练，覆盖大多数面试题</td><td>三数之和、LRU 缓存</td></tr>
 <tr><td>困难</td><td>挑战思路极限，为高阶 offer 做准备</td><td>合并 K 个升序链表、接雨水</td></tr>

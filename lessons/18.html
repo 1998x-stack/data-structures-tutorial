@@ -28,7 +28,7 @@
 <p>这个反例提醒我们一个关键区分：<strong>贪心是一种策略，不是一种保证</strong>。它能否得出最优解，取决于问题本身是否具备某些性质。本章先用对比把“何时可以贪心”讲清楚，再拿区间调度、Huffman 编码和跳跃游戏三个经典例子把它看透。</p></section>
 <section id="when" class="article-section" aria-labelledby="heading-when"><span class="section-number">02 / 07</span><h2 id="heading-when">贪心何时才对</h2>
 <p>贪心算法按固定规则逐步构造解，每一步都选当前看起来最好的选项，不做回头。它与动态规划的最大区别在于：贪心<strong>不保留其他可能的路径</strong>，而 DP 会把所有选择都算一遍。</p>
-<div class="table-scroll"><table><thead><tr><th>维度</th><th>贪心</th><th>动态规划</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="贪心与动态规划的差别"><thead><tr><th scope="col">维度</th><th scope="col">贪心</th><th scope="col">动态规划</th></tr></thead><tbody>
 <tr><td>决策依据</td><td>只看当前，选局部最优</td><td>比较所有之前的子问题</td></tr>
 <tr><td>对未来的影响</td><td>选择不影响后续可选空间（无后效性）</td><td>当前选择决定后续状态</td></tr>
 <tr><td>正确性来源</td><td>需证明贪心选择性质</td><td>只要状态转移正确就成立</td></tr>
@@ -82,7 +82,7 @@ def huffman_wpl(freqs):
 <p>另外，贪心的实现常靠排序或堆：区间调度靠按结束时间排序，Huffman 靠最小堆取两个最小项，Dijkstra（第 13 章）靠最小堆取最近顶点。先把容器选对，代码就短了。</p></section>
 <section id="summary" class="article-section" aria-labelledby="heading-summary"><span class="section-number">07 / 07</span><h2 id="heading-summary">算法范式小结与衔接</h2>
 <p>至此，五种算法范式已经排在一起了：<strong>排序</strong>把数据变有序，<strong>递归与分治</strong>把问题化小，<strong>回溯</strong>枚举所有解，<strong>动态规划</strong>在重叠子问题里求最优或计数，<strong>贪心</strong>在不影响未来的前提下直接选局部最优。它们的共同基础，是对“子问题结构”的不同假设。</p>
-<div class="table-scroll"><table><thead><tr><th>范式</th><th>子问题关系</th><th>目标</th><th>判断标志</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="分治、贪心、回溯与动态规划的判断标志"><thead><tr><th scope="col">范式</th><th scope="col">子问题关系</th><th scope="col">目标</th><th scope="col">判断标志</th></tr></thead><tbody>
 <tr><td>分治</td><td>不重叠，可合并</td><td>唯一解</td><td>能均匀拆成同结构子问题</td></tr>
 <tr><td>回溯</td><td>决策树，通常不重叠</td><td>全部解</td><td>要求“列出所有可能”</td></tr>
 <tr><td>动态规划</td><td>大量重叠</td><td>最优值 / 方案数</td><td>有最优子结构且子问题重复</td></tr>

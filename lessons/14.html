@@ -103,7 +103,7 @@ def quick_sort(a):
 <p>另外两种线性排序是同一思路的变体。<strong>桶排序</strong>把値域切成若干区间，数据<strong>均匀分布</strong>时每桶元素数接近常数，桶内再插入排序，平均 O(n)；分布不均匀时元素全挤进一个桶，退化为 O(n²)。<strong>基数排序</strong>把整数按个位、十位、百位依次排序，每一轮用<strong>稳定的</strong>计数排序，共 d 轮（d 为最大位数），代价 O(d(n+k))。</p>
 <p>三者都需要额外空间或代价假设：计数、桶排序依赖値域有限，基数排序要求键能按位拆分（非负整数、定长字符串）。打乱这些前提，它们就不再快。</p></section>
 <section id="limits" class="article-section" aria-labelledby="heading-limits"><span class="section-number">07 / 07</span><h2 id="heading-limits">对比表与适用边界</h2>
-<div class="table-scroll"><table><thead><tr><th>算法</th><th>平均</th><th>最坏</th><th>空间</th><th>稳定</th><th>何时用</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="常见排序算法的性质对照"><thead><tr><th scope="col">算法</th><th scope="col">平均</th><th scope="col">最坏</th><th scope="col">空间</th><th scope="col">稳定</th><th scope="col">何时用</th></tr></thead><tbody>
 <tr><td>插入排序</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>是</td><td>数据小、几乎有序；作为混合排序的收尾</td></tr>
 <tr><td>选择排序</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>否</td><td>交换成本远高于比较时</td></tr>
 <tr><td>归并排序</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>是</td><td>链表、外部排序、需要稳定</td></tr>

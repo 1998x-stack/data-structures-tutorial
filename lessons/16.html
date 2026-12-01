@@ -115,7 +115,7 @@
 <p>剪枝的效果非常直接：不加约束时每行 n 个列就有 nⁿ 种组合，而实际搜索树被大幅剪掉。若还想进一步压常数量级，可以用整数位图代替集合（第 i 位表示第 i 列是否被占），但那属于竞赛优化，面试中集合版的可读性更好。</p></section>
 <section id="vsdp" class="article-section" aria-labelledby="heading-vsdp"><span class="section-number">07 / 07</span><h2 id="heading-vsdp">回溯 vs DP 与优化三板斧</h2>
 <p>回溯和动态规划都靠递归展开子问题，但目标不同，不能混用：</p>
-<div class="table-scroll"><table><thead><tr><th>维度</th><th>回溯</th><th>动态规划</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="回溯与动态规划的差别"><thead><tr><th scope="col">维度</th><th scope="col">回溯</th><th scope="col">动态规划</th></tr></thead><tbody>
 <tr><td>目标</td><td>枚举全部解或可行方案</td><td>求最优值或方案数</td></tr>
 <tr><td>子问题</td><td>通常不重叠（重叠就不用枚举了）</td><td>必须重叠，靠状态复用加速</td></tr>
 <tr><td>复杂度</td><td>指数级（解本身就可能有指数多个）</td><td>多项式级</td></tr>

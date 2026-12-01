@@ -25,7 +25,7 @@
 <section id="why" class="article-section" aria-labelledby="heading-why"><span class="section-number">01 / 07</span><h2 id="heading-why">前缀查询：哈希表做不到的事</h2>
 <p>一个搜索框的自动补全：用户输入“手”，就要弹出“手机”“手表”等建议。如果把这些词放在哈希表里，判断“手机”是否已收录是 O(1)（平均），但“列出所有以‘手’开头的词”却没有现成办法——哈希表把每个完整的 key 打散存放，失去了前缀之间的关系，只能逐个检查所有 key，最坏 O(n)。</p>
 <p>词典很大时（例如 50 万个词），“查完整词”很快，但“按前缀列举”慢得不可接受。我们需要一种按<strong>字符顺序</strong>组织字符串的结构：查找时沿字符一路向下，<strong>与词典总大小无关，只看要查多长</strong>。这就是<strong>字典树</strong>（Trie，也称前缀树）。</p>
-<div class="table-scroll"><table><thead><tr><th>操作</th><th>哈希表</th><th>Trie</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="哈希表与 Trie 的前缀查询对照"><thead><tr><th scope="col">操作</th><th scope="col">哈希表</th><th scope="col">Trie</th></tr></thead><tbody>
 <tr><td>查一个完整单词是否存在</td><td>O(1) 平均</td><td>O(k)</td></tr>
 <tr><td>列举所有以某前缀开头的词</td><td>O(n)（需遍历全部 key）</td><td>O(k + 输出结果数)</td></tr>
 <tr><td>按字典序输出全部词</td><td>不支持（无序）</td><td>DFS 天然有序</td></tr>
@@ -134,7 +134,7 @@ def find_max_xor(nums):
 <p>要点是：AC 自动机 = <strong>Trie（存模式串）+ 失配指针（减少回退）</strong>。建立自动机的代价与模式串总长成正比，之后每扫一个文本字符都是<strong>摊还</strong>常数时间。完整的构建与匹配代码较长，本章不展开，只记住这个组合思路即可。</p></section>
 <section id="limits" class="article-section" aria-labelledby="heading-limits"><span class="section-number">07 / 07</span><h2 id="heading-limits">空间、哈希对比与选择</h2>
 <p>Trie 的“快”不是凭空的：它用额外空间换前缀查询能力。每个节点都要维护一个子节点表，当字符集大、且字符串很少共享前缀时，空间开销会明显大于哈希表。</p>
-<div class="table-scroll"><table><thead><tr><th>维度</th><th>哈希表</th><th>Trie</th></tr></thead><tbody>
+<div class="table-scroll"><table aria-label="Trie 与哈希表的空间与选择"><thead><tr><th scope="col">维度</th><th scope="col">哈希表</th><th scope="col">Trie</th></tr></thead><tbody>
 <tr><td>完整词查找</td><td>O(1) 平均</td><td>O(k)</td></tr>
 <tr><td>前缀列举</td><td>O(n)，需扫全部 key</td><td>O(k + 结果数)</td></tr>
 <tr><td>空间</td><td>O(总字符数)</td><td>O(总节点数)；共享前缀时更省，节点开销更大</td></tr>
