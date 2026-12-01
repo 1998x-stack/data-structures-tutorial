@@ -5,7 +5,7 @@
 <section id="memory" class="article-section" aria-labelledby="heading-memory"><span class="section-number">01 / 07</span><h2 id="heading-memory">数组为何能随机访问？先看存储模型</h2><p>设有一个固定宽度的数值数组 <code>A</code>，元素宽度为 <em>w</em> 字节，首元素地址为 <em>base</em>，从零开始的第 <em>i</em> 个元素位于 <code>base + i × w</code>。只需完成简单的地址运算，不必从头扫描，因此随机存取模型下按下标访问记为 <code>O(1)</code>。</p>
 <div class="equation eq-scroll" role="region" tabindex="0" aria-label="数组下标寻址公式"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="元素 A[i] 的地址等于基地址 base 加上下标 i 乘以元素宽度 w"><mrow><mi>addr</mi><mo>(</mo><mi>A</mi><mo>[</mo><mi>i</mi><mo>]</mo><mo>)</mo><mo>=</mo><mi>base</mi><mo>+</mo><mi>i</mi><mo>×</mo><mi>w</mi></mrow></math></div>
 <p>但“数组”一词在不同语言中指向不同的物理布局。C 的 <code>int32_t a[4]</code> 可以是连续的 4 字节整数值；<strong>CPython 的 <code>list</code> 是连续的对象引用槽位</strong>，槽位指向的 Python 整数对象本身不必在同一连续地址区间。这两者都可快速按索引访问，但不能据此误认为 Python 数字对象无额外开销。</p>
-<figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动的完整图解"><img src="../assets/svg/03-memory.svg" alt="对比 C 固定宽度整数数组和 Python 列表的引用槽位" width="880" height="400" loading="lazy"></div><figcaption>图 1 · 上半部中数值本身占连续槽位；下半部中连续的是 ref 位置，引用指向的对象可分布在别处。地址标签仅用来说明偏移规律。</figcaption></figure>
+<figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动的完整图解"><img src="../assets/svg/03-memory.svg" alt="对比 C 固定宽度整数数组和 Python 列表的引用槽位" width="880" height="390" loading="lazy"></div><figcaption>图 1 · 上半部中数值本身占连续槽位；下半部中连续的是 ref 位置，引用指向的对象可分布在别处。地址标签仅用来说明偏移规律。</figcaption></figure>
 <p>访问数组中第 <em>i</em> 项是快操作；在无序数组中<strong>按值搜索</strong>却可能检查全部 <em>n</em> 项。头部插入往往需要移动后面的引用槽位，因此代价可达 <code>O(n)</code>。</p></section>
 <section id="dynamic" class="article-section" aria-labelledby="heading-dynamic"><span class="section-number">02 / 07</span><h2 id="heading-dynamic">动态数组为什么能随时增长？</h2><p>长度（已经存放的元素数）和容量（当前分配的槽位数）是两个概念。动态数组通常预留一些空槽，追加时如果有空位就直接写入；否则申请更大的存储区并搬移旧槽位。</p>
 <p>这解释了：一次尾部 <code>append</code> 可能触发 <code>O(n)</code> 搬移，但在合适的增长策略下，一串追加操作总成本是线性的，每次<strong>均摊 O(1)</strong>。不同运行时可以采用不同扩容策略，不能拿一个固定倍数宣称是全部 Python 版本的实现细节。</p>
@@ -20,7 +20,7 @@ assert a == [5, 10, 20, 30]</code></pre>
 <section id="prefix" class="article-section" aria-labelledby="heading-prefix"><span class="section-number">03 / 07</span><h2 id="heading-prefix">前缀和：一次预处理，区间查询两次读取</h2><p>若要反复回答数组中 <code>[l,r)</code> 的元素和，逐段求和每次都要扫描 <em>r−l</em> 个元素。预先定义前缀数组 <code>P</code>，让 <code>P[k]</code> 等于前 <em>k</em> 个元素的和，并令 <code>P[0]=0</code>，便有：</p>
 <div class="equation eq-scroll" role="region" tabindex="0" aria-label="前缀和定义与区间求和公式"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="前缀和 P[k] 等于 A[0] 到 A[k 减 1] 的求和；区间和 sum(l, r) 等于 P[r] 减 P[l]"><mrow><mi>P</mi><mo>[</mo><mi>k</mi><mo>]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>A</mi><mo>[</mo><mi>i</mi><mo>]</mo><mspace width=".8em"/><mo>;</mo><mspace width=".8em"/><mi>sum</mi><mo>(</mo><mi>l</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>[</mo><mi>r</mi><mo>]</mo><mo>−</mo><mi>P</mi><mo>[</mo><mi>l</mi><mo>]</mo></mrow></math></div>
 <p>右端是开区间：<code>[1,4)</code> 包含位置 1、2、3，不包含位置 4。选择数组 <code>[2, -1, 4, 3, -2, 5]</code>，得到 <code>P=[0,2,1,5,8,6,11]</code>，因此第 1 到第 3 项之和为 <code>P[4]-P[1]=8-2=6</code>。</p>
-<figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动的完整图解"><img src="../assets/svg/03-prefix.svg" alt="前缀和数组并高亮区间1到4及所需的两个前缀" width="880" height="400" loading="lazy"></div><figcaption>图 2 · P[4] 包含从开头到索引 3 的和，减去 P[1] 恰好去掉索引 0。即使有负数，相减恒等式仍然成立。</figcaption></figure>
+<figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动的完整图解"><img src="../assets/svg/03-prefix.svg" alt="前缀和数组并高亮区间1到4及所需的两个前缀" width="880" height="390" loading="lazy"></div><figcaption>图 2 · P[4] 包含从开头到索引 3 的和，减去 P[1] 恰好去掉索引 0。即使有负数，相减恒等式仍然成立。</figcaption></figure>
 <pre class="code-panel"><code>def prefix_sums(a):
     p = [0]
     for x in a:
@@ -73,7 +73,7 @@ assert two_sum_sorted([1, 1], 2) == (0, 1)
 assert two_sum_sorted([], 3) is None</code></pre>
 <p>这个证明依赖排序。若数组无序，需要先排序（若允许改变顺序，通常 <code>O(n log n)</code>）或改用哈希表保存已见元素（预期 <code>O(n)</code>，额外空间 <code>O(n)</code>）。因此任何“两个指针 O(n)”的结论都必须附上<strong>操作前提</strong>。</p></section>
 <section id="window" class="article-section" aria-labelledby="heading-window"><span class="section-number">06 / 07</span><h2 id="heading-window">滑动窗口：边界单调推进，维护局部条件</h2><p>在字符串 <code>"abca"</code> 中求最长无重复字符子串。扫描到第 4 个字符 <code>a</code> 时，当前窗口 <code>"abc"</code> 包含旧的 <code>a</code>；需要让左端前进，移走旧 <code>a</code>，窗口才成为 <code>"bca"</code>。不变量是“窗口中没有重复字符”。</p>
-<figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动的完整图解"><img src="../assets/svg/03-window.svg" alt="滑动窗口遍历abca时遇到重复a并移动左边界" width="880" height="400" loading="lazy"></div><figcaption>图 3 · 右指针发现冲突时，左指针只向右推进；一次字符最多进入集合一次、移出集合一次，因此整体 O(n)。</figcaption></figure>
+<figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动的完整图解"><img src="../assets/svg/03-window.svg" alt="滑动窗口遍历abca时遇到重复a并移动左边界" width="880" height="390" loading="lazy"></div><figcaption>图 3 · 右指针发现冲突时，左指针只向右推进；一次字符最多进入集合一次、移出集合一次，因此整体 O(n)。</figcaption></figure>
 <pre class="code-panel"><code>def longest_unique_substring(s):
     seen = set()
     left = best = 0

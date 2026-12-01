@@ -130,7 +130,7 @@ def find_max_xor(nums):
 <section id="ac" class="article-section" aria-labelledby="heading-ac"><span class="section-number">06 / 07</span><h2 id="heading-ac">AC 自动机：Trie + 失配指针</h2>
 <p>如果要在文本里同时查找很多个模式串（比如敏感词过滤、文章查重），逐个模式串扫描会重复遍历文本。AC 自动机（Aho–Corasick Automaton）把这件事降到<strong>一次扫描</strong>：先把所有模式串建成一棵 Trie，再为每个节点补上一条<strong>失配指针</strong>（fail 指针）。</p>
 <p>fail 指针指向“当前路径的最长后缀”在 Trie 中对应的节点，思路和字符串匹配里的 KMP 前缀表一致。匹配文本时，能沿子节点走就往下走；走不下去就沿 fail 指针回退，直到能继续或回到根。这样<strong>文本每个字只被处理常数次</strong>。</p>
-<figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动查看图示"><img src="../assets/svg/21-ac.svg" alt="模式串 abc、bcd、cde 建成的 Trie 及节点 ab 指向 b、bc 指向 c 的失配指针" width="880" height="360" loading="lazy"></div><figcaption>图 3 · 三层节点 abc、bcd、cde（加粗为词尾）。失配指针让“当前读到 ab、但下一步接不上 c”时，直接回退到“b”继续试探，而不必重新从根开始。</figcaption></figure>
+<figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动查看图示"><img src="../assets/svg/21-ac.svg" alt="模式串 abc、bcd、cde 建成的 Trie 及节点 ab 指向 b、bc 指向 c 的失配指针" width="880" height="380" loading="lazy"></div><figcaption>图 3 · 三层节点 abc、bcd、cde（加粗为词尾）。失配指针让“当前读到 ab、但下一步接不上 c”时，直接回退到“b”继续试探，而不必重新从根开始。</figcaption></figure>
 <p>要点是：AC 自动机 = <strong>Trie（存模式串）+ 失配指针（减少回退）</strong>。建立自动机的代价与模式串总长成正比，之后每扫一个文本字符都是<strong>摊还</strong>常数时间。完整的构建与匹配代码较长，本章不展开，只记住这个组合思路即可。</p></section>
 <section id="limits" class="article-section" aria-labelledby="heading-limits"><span class="section-number">07 / 07</span><h2 id="heading-limits">空间、哈希对比与选择</h2>
 <p>Trie 的“快”不是凭空的：它用额外空间换前缀查询能力。每个节点都要维护一个子节点表，当字符集大、且字符串很少共享前缀时，空间开销会明显大于哈希表。</p>
