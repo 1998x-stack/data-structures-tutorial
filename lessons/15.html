@@ -73,7 +73,7 @@
 <div class="equation eq-scroll" role="region" tabindex="0" aria-label="分治递归式定义公式"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="T(n) = a 乘以 T(n 除以 b) 加 f(n)"><mrow><mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mi>a</mi><mo>⋅</mo><mi>T</mi><mo>(</mo><mi>n</mi><mo>/</mo><mi>b</mi><mo>)</mo><mo>+</mo><mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math></div>
 <figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动查看图示"><img src="../assets/svg/15-master.svg" alt="递归式展开成递归树，每层有 a 的 k 次方个子问题，共 log_b n 层" width="880" height="420" loading="lazy"></div><figcaption>图 3 · 把递归式展开成递归树，每层代价叠加。子问题项 n^(log_b a) 与合并项 f(n) 谁增长得快，就定了主定理落在哪一种情况。</figcaption></figure>
 <p>主定理不做新数学，它只是把递归树每层代价求和后的结论。判断方法就是比较 <code>n^(log_b a)</code> 与 <code>f(n)</code>：</p>
-<div class="table-scroll"><table aria-label="主定理的三种情况"><thead><tr><th scope="col">情况</th><th scope="col">条件</th><th scope="col">T(n)</th><th scope="col">例子</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="主定理的三种情况"><thead><tr><th scope="col">情况</th><th scope="col">条件</th><th scope="col">T(n)</th><th scope="col">例子</th></tr></thead><tbody>
 <tr><td>叶子项主导</td><td>f(n) 比 n^(log_b a) 小得多</td><td>Θ(n^(log_b a))</td><td>二分查找 T(n)=T(n/2)+O(1) → Θ(log n)</td></tr>
 <tr><td>各层同阶</td><td>f(n) = Θ(n^(log_b a))</td><td>Θ(n^(log_b a)·log n)</td><td>归并排序 2T(n/2)+O(n) → Θ(n log n)</td></tr>
 <tr><td>根项主导</td><td>f(n) 比 n^(log_b a) 大得多</td><td>Θ(f(n))</td><td>不平衡划分 T(n)=T(n−1)+O(n) → Θ(n²)</td></tr>

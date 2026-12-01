@@ -11,10 +11,10 @@
 <aside class="note"><strong>先分清顺序与地址</strong><p>数组中的第 i 个元素能够通过槽位偏移定位，并不意味着「按任意值查找」也是常数时间。查找与索引是两个不同操作。</p></aside></section>
 <section id="complexity" class="article-section" aria-labelledby="heading-complexity"><span class="section-number">03 / 06</span><h2 id="heading-complexity">操作代价：没有脱离场景的排名</h2><p>在常见随机存取机器模型里，固定宽度数组按下标访问的代价为 <code>O(1)</code>；顺序链表按下标访问要逐个走节点，代价为 <code>O(n)</code>。但如果已拿到链表头，插入一个新头节点只需要改写少量引用；动态数组在头部插入则常常需要搬移已有元素。</p>
 <figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动的完整图解"><img src="../assets/svg/01-tradeoffs.svg" alt="四种结构按操作比较渐进代价并标注前提" width="880" height="390" loading="lazy"></div><figcaption>图 2 · 对照表故意保留“键语义”“不适用”等格子：先定义操作，后比较复杂度，才能避免不公平的横向比较。</figcaption></figure>
-<div class="table-scroll" tabindex="0"><table aria-label="常见需求与更适合的数据结构"><thead><tr><th scope="col">需求</th><th scope="col">更适合优先考虑</th><th scope="col">关键前提</th></tr></thead><tbody><tr><td>频繁通过整数下标读取</td><td>数组 / 动态数组</td><td>槽位可随机访问</td></tr><tr><td>已知头节点且频繁头插</td><td>单链表</td><td>头节点引用可直接访问</td></tr><tr><td>频繁按唯一键查找</td><td>哈希表</td><td>散列分布合理、可扩容</td></tr><tr><td>维护有序键、范围查找</td><td>平衡搜索树</td><td>保持平衡，比较器定义一致</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="常见需求与更适合的数据结构"><thead><tr><th scope="col">需求</th><th scope="col">更适合优先考虑</th><th scope="col">关键前提</th></tr></thead><tbody><tr><td>频繁通过整数下标读取</td><td>数组 / 动态数组</td><td>槽位可随机访问</td></tr><tr><td>已知头节点且频繁头插</td><td>单链表</td><td>头节点引用可直接访问</td></tr><tr><td>频繁按唯一键查找</td><td>哈希表</td><td>散列分布合理、可扩容</td></tr><tr><td>维护有序键、范围查找</td><td>平衡搜索树</td><td>保持平衡，比较器定义一致</td></tr></tbody></table></div>
 <aside class="caution"><strong>哈希表并非严格最坏 O(1)</strong><p>哈希表的单次查找可能因冲突而退化，插入还可能触发扩容。这里的常数时间是建立在哈希和负载条件上的预期或均摊结论，而不是所有输入的确定保证。</p></aside></section>
 <section id="contract" class="article-section" aria-labelledby="heading-contract"><span class="section-number">04 / 06</span><h2 id="heading-contract">用不变量理解一个栈</h2><p>不变量是每次操作完成后都必须保持的性质。栈最重要的性质是：下次 <code>pop()</code> 返回最近一次尚未弹出的元素。用 Python 列表实现栈时，尾部就是栈顶；追加和弹出末尾符合相同接口语义。</p>
-<pre class="code-panel"><code>class Stack:
+<pre class="code-panel" tabindex="0"><code>class Stack:
     def __init__(self):
         self._items = []
 

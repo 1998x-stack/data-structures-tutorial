@@ -220,7 +220,7 @@ def level_order(root):
 <p>完整实现（含 _remove / _add_to_head / _DNode）与测试在仓库 <code>examples/interview_problems.py</code> 与 <code>tests/test_interview_problems.py</code>。get 与 put 都是 O(1)；空间 O(capacity)。面试追问“能不能用 OrderedDict”——能，但手写双向链表才能展示你对底层顺序维护的理解。</p></section>
 <section id="cheatsheet" class="article-section" aria-labelledby="heading-cheatsheet"><span class="section-number">08 / 08</span><h2 id="heading-cheatsheet">速查表</h2>
 <p>把本章题目的结构、模式与复杂度归到一张表里。注意空间一栏：三数之和是排序的栈空间（不计结果）；岛屿数量用的是 DFS 递归栈，最坏 O(m·n)（整片陆地）。</p>
-<div class="table-scroll"><table aria-label="高频题速查表"><thead><tr><th scope="col">#</th><th scope="col">题目</th><th scope="col">结构</th><th scope="col">模式</th><th scope="col">时间</th><th scope="col">空间</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="高频题速查表"><thead><tr><th scope="col">#</th><th scope="col">题目</th><th scope="col">结构</th><th scope="col">模式</th><th scope="col">时间</th><th scope="col">空间</th></tr></thead><tbody>
 <tr><td>1</td><td>两数之和(1)</td><td>哈希表</td><td>空间换时间</td><td>O(n)</td><td>O(n)</td></tr>
 <tr><td>2</td><td>三数之和(15)</td><td>数组·双指针</td><td>排序+双指针+去重</td><td>O(n²)</td><td>O(log n)</td></tr>
 <tr><td>3</td><td>反转链表(206)</td><td>链表</td><td>三指针 / 递归</td><td>O(n)</td><td>O(1)</td></tr>

@@ -25,7 +25,7 @@
 <section id="meet" class="article-section" aria-labelledby="heading-meet"><span class="section-number">01 / 07</span><h2 id="heading-meet">当数据结构遇上 AI</h2>
 <p>七十年来，数据结构的设计大多靠“<strong>人肉分析</strong>”：专家分析问题、设计结构、证明复杂度、再实现。这个过程中隐含了一条假设：<strong>数据本身没有可利用的规律</strong>。B+ 树的二分对应的是“均匀分布”，哈希表靠的是“哈希后近似随机”。</p>
 <p>但真实数据往往不是均匀的：用户 ID、请求频率常常呈现明显的偏态（少数键被反复访问）。一个能“看”出这种规律的结构，可以为热数据做优化，而不是对所有数据一视同仁。这就是 AI 与数据结构交叉的起点：<strong>把结构的一部分换成一个从数据里学出来的组件</strong>。</p>
-<div class="table-scroll"><table aria-label="AI 方向换掉了哪些数据结构及落地状态"><thead><tr><th scope="col">方向</th><th scope="col">换掉了什么</th><th scope="col">状态（截至本课程更新）</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="AI 方向换掉了哪些数据结构及落地状态"><thead><tr><th scope="col">方向</th><th scope="col">换掉了什么</th><th scope="col">状态（截至本课程更新）</th></tr></thead><tbody>
 <tr><td>学习型索引</td><td>用模型预测位置，替掉部分搜索</td><td>研究为主，有试验性落地</td></tr>
 <tr><td>学习型布隆过滤器</td><td>用模型先过滤，再交给经典位数组</td><td>研究阶段</td></tr>
 <tr><td>自适应结构</td><td>运行时根据访问模式调整自身</td><td>部分已在生产使用</td></tr>

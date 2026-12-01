@@ -88,7 +88,7 @@ class SlidingWindowLimiter:
         self.times.append(now)
         return True</code></pre>
 <p>为什么用 <code>deque</code> 而不是 <code>list</code>？因为要从<strong>队首</strong>频繁删除：<code>deque.popleft()</code> 是 O(1)，而 <code>list.pop(0)</code> 是 O(n)。每个请求最多入队、出队各一次，所以单次操作<strong>摊还</strong>为 O(1)——注意这里又是摊还，而不是每次都是严格 O(1)。</p>
-<div class="table-scroll"><table aria-label="限流算法的数据结构对照"><thead><tr><th scope="col">算法</th><th scope="col">核心数据结构</th><th scope="col">允许突发？</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="限流算法的数据结构对照"><thead><tr><th scope="col">算法</th><th scope="col">核心数据结构</th><th scope="col">允许突发？</th></tr></thead><tbody>
 <tr><td>固定窗口</td><td>一个计数器</td><td>是，但窗口切换时有毛刺</td></tr>
 <tr><td>滑动窗口</td><td>双端队列（存时间戳）</td><td>较平滑</td></tr>
 <tr><td>令牌桶</td><td>上次补充时间 + 当前令牌数</td><td>是，突发受桶容量限制</td></tr>
@@ -115,7 +115,7 @@ class SlidingWindowLimiter:
 <p>可以看到：同样是“在线吗”，<strong>ID 是稠密还是稀疏</strong>被拿来作为选择位图与否的依据——这也是工程选型的通用思路。</p></section>
 <section id="choose" class="article-section" aria-labelledby="heading-choose"><span class="section-number">07 / 07</span><h2 id="heading-choose">速查与边界</h2>
 <p>把本章的例子归成一张“需求 → 结构”的对照表：</p>
-<div class="table-scroll"><table aria-label="系统设计需求的现实结构与理由"><thead><tr><th scope="col">需求</th><th scope="col">首选结构</th><th scope="col">理由</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="系统设计需求的现实结构与理由"><thead><tr><th scope="col">需求</th><th scope="col">首选结构</th><th scope="col">理由</th></tr></thead><tbody>
 <tr><td>长 URL ↔ 短码双向映射</td><td>哈希表 / 数据库索引</td><td>按唯一键点查，O(1) 平均</td></tr>
 <tr><td>完整排行榜</td><td>跳表 / 有序集合</td><td>有序 + 区间查询</td></tr>
 <tr><td>只要 Top-K</td><td>大小为 k 的最小堆</td><td>O(n log k)，比全排更省</td></tr>

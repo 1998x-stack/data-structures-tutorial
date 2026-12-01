@@ -26,7 +26,7 @@
 <p>设想一个实时大屏：每小时记录一次销售额，既要随时回答“第 l 到第 r 小时一共卖了多少”，又允许运营手动修正某一小时的数值。用数组直接存，求和要扫 O(r−l+1) 个格子；预计算<strong>前缀和</strong>后，区间和变成 <code>prefix[r] − prefix[l−1]</code>，一次查询 O(1)。</p>
 <p>问题出在更新。<strong>前缀和是一张“累积快照”</strong>：把 <code>arr[i]</code> 增大 δ，所有下标 ≥ i 的前缀值都会跟着变，最坏要改 O(n) 个格子。如果一秒改十次、查一百次，这张表就变成了瓶颈。反过来，只存原始数组则更新 O(1)、查询 O(n)，同样偏科。</p>
 <p>我们需要的是一种“两不误”的结构：<strong>单点更新 O(log n)，区间查询 O(log n)</strong>。本章介绍两种经典实现——线段树（Segment Tree）和树状数组（Fenwick Tree / Binary Indexed Tree）。</p>
-<div class="table-scroll"><table aria-label="区间查询与单点更新的方案对照"><thead><tr><th scope="col">方案</th><th scope="col">区间查询</th><th scope="col">单点更新</th><th scope="col">额外空间</th><th scope="col">代码量</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="区间查询与单点更新的方案对照"><thead><tr><th scope="col">方案</th><th scope="col">区间查询</th><th scope="col">单点更新</th><th scope="col">额外空间</th><th scope="col">代码量</th></tr></thead><tbody>
 <tr><td>原始数组</td><td>O(n)</td><td>O(1)</td><td>O(1)</td><td>极短</td></tr>
 <tr><td>前缀和</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>极短</td></tr>
 <tr><td>线段树</td><td>O(log n)</td><td>O(log n)</td><td>O(n)（数组实现约 4n）</td><td>较长</td></tr>
@@ -114,7 +114,7 @@ def _update(self, node, lo, hi, idx, val):
 <p>验证一下：数组 [1,3,5,7,9,11] 建树后，<code>range_sum(2,5) = 3+5+7+9 = 24</code>；执行 <code>update(3, 10)</code> 后 arr[3] 从 5 变成 15，再查一次得到 34。这两组结果与 <code>examples/range_queries.py</code> 一致。</p></section>
 <section id="choose" class="article-section" aria-labelledby="heading-choose"><span class="section-number">06 / 07</span><h2 id="heading-choose">三者对比与选择</h2>
 <p>把三种方案放在同一张表里，差异就清楚了。注意这里的复杂度都是<strong>渐进操作数量</strong>，不代表具体的运行耗时：树状数组常数更小，但线段树能支持更多类型的区间信息。</p>
-<div class="table-scroll"><table aria-label="原始数组、前缀和、线段树与树状数组的选择"><thead><tr><th scope="col">需求</th><th scope="col">原始数组</th><th scope="col">前缀和</th><th scope="col">线段树</th><th scope="col">树状数组</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="原始数组、前缀和、线段树与树状数组的选择"><thead><tr><th scope="col">需求</th><th scope="col">原始数组</th><th scope="col">前缀和</th><th scope="col">线段树</th><th scope="col">树状数组</th></tr></thead><tbody>
 <tr><td>区间查询</td><td>O(n)</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td></tr>
 <tr><td>单点更新</td><td>O(1)</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
 <tr><td>区间更新</td><td>O(r−l+1)</td><td>O(n)</td><td>O(log n)（带懒标记）</td><td>需配合差分，较绕</td></tr>

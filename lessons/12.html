@@ -46,7 +46,7 @@ def has_edge_list(g, u, v):
 weighted = {0: [(1, 4), (2, 2)], 1: [(2, 1)], 2: []}</code></pre>
 <p><strong>邻接矩阵</strong>用一个 n×n 数组记录每一对顶点之间是否有边（或边的权重）。查任意一条边是 O(1)，但不管图多稀疏都要占 n² 个槽位，遍历某点的邻居也得扫整行 O(n)。</p>
 <figure class="diagram"><div class="diagram-scroll" tabindex="0" aria-label="可横向滚动查看图示"><img src="../assets/svg/12-representation.svg" alt="同一张四边形图的邻接表与 4×4 邻接矩阵对照，标注 O(n+m) 与 O(n²)" width="880" height="480" loading="lazy"></div><figcaption>图 2 · 同一张无向图。邻接表只列存在的边；邻接矩阵对称，对角线为 0（顶点不与自己相邻）。选哪个取决于你要频繁“查边”还是“遍历邻居”。</figcaption></figure>
-<div class="table-scroll"><table aria-label="邻接表与邻接矩阵的对照"><thead><tr><th scope="col">特性</th><th scope="col">邻接表</th><th scope="col">邻接矩阵</th></tr></thead><tbody><tr><td>空间</td><td>O(n + m)</td><td>O(n²)</td></tr><tr><td>查边 (u, v)</td><td>O(度(u))</td><td>O(1)</td></tr><tr><td>遍历邻居</td><td>O(度(u))</td><td>O(n)</td></tr><tr><td>适合</td><td>稀疏图，m ≪ n²</td><td>稠密图，且需频繁查边</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="邻接表与邻接矩阵的对照"><thead><tr><th scope="col">特性</th><th scope="col">邻接表</th><th scope="col">邻接矩阵</th></tr></thead><tbody><tr><td>空间</td><td>O(n + m)</td><td>O(n²)</td></tr><tr><td>查边 (u, v)</td><td>O(度(u))</td><td>O(1)</td></tr><tr><td>遍历邻居</td><td>O(度(u))</td><td>O(n)</td></tr><tr><td>适合</td><td>稀疏图，m ≪ n²</td><td>稠密图，且需频繁查边</td></tr></tbody></table></div>
 <p>工程与面试中邻接表是默认选择，因为绝大多数真实图是稀疏的；只有 Floyd-Warshall 这类需要反复 O(1) 查边的算法才优先用矩阵（见第 13 章）。下面代码只用标准库就能建出邻接表：</p>
 <pre class="code-panel" tabindex="0"><code>def build_adjacency(edges, directed=False):
     graph = {}

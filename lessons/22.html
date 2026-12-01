@@ -25,7 +25,7 @@
 <section id="why" class="article-section" aria-labelledby="heading-why"><span class="section-number">01 / 07</span><h2 id="heading-why">为什么需要新的有序结构</h2>
 <p>很多场景需要一种<strong>有序映射</strong>：既能按 key 快速查找，又要能按顺序做范围查询（“列出分数在 80 到 90 之间的用户”）。哈希表快，但无序，无法范围查询；平衡二叉搜索树能做，但每个节点只存一个 key，树高较大。</p>
 <p>树高为何重要？因为它直接决定“查找时需要访问多少个节点”。在内存里，多访问几个节点只是多几次内存读；但在磁盘上，每个节点的访问可能是一次<strong>磁盘 I/O</strong>，两者代价相差悬殊。数量级示意（教学示意，具体数值随硬件而变）：内存访问约百纳秒级，而机械磁盘的随机读约毫秒级。因此磁盘结构的第一目标往往是<strong>尽量降低树高、减少 I/O 次数</strong>。</p>
-<div class="table-scroll"><table aria-label="不同索引结构在约 100 万元素时的树高（教学示意）"><thead><tr><th scope="col">结构</th><th scope="col">节点存多少 key</th><th scope="col">约 100 万元素的树高（教学示意）</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="不同索引结构在约 100 万元素时的树高（教学示意）"><thead><tr><th scope="col">结构</th><th scope="col">节点存多少 key</th><th scope="col">约 100 万元素的树高（教学示意）</th></tr></thead><tbody>
 <tr><td>平衡二叉搜索树</td><td>1</td><td>约 20</td></tr>
 <tr><td>B+ 树（每节点约 500 key）</td><td>数百</td><td>约 3</td></tr>
 </tbody></table></div>
@@ -84,7 +84,7 @@ for i in range(new_level + 1):
 <p>B+ 树优化的是“读”：树矮、范围查询快。但它的写入需要在磁盘页上定位并修改，属于<strong>随机写</strong>。如果写入量很大，另一种结构更占便宜：<strong>LSM 树</strong>（Log-Structured Merge-tree，RocksDB、LevelDB、Cassandra、HBase 的存储引擎）。</p>
 <p>LSM 树的核心是<strong>把随机写变成追加写</strong>：新数据先写进内存的有序结构（MemTable，常用跳表）并记一条 WAL 日志用于故障恢复；MemTable 写满后整体刷成一个不可变的 SSTable 文件；后台再把多个 SSTable 归并成大文件（compaction），顺便丢掉被覆盖的旧值。</p>
 <p>代价在读：一个 key 可能散在多个 SSTable 里，需要逐个查找。为减少无用的查找，LSM 树常用<strong>布隆过滤器</strong>先做一次“肯定不存在”的快速判断。所以 B+ 树与 LSM 树的取舍可以概括为一句话：</p>
-<div class="table-scroll"><table aria-label="B+ 树与 LSM 树的取舍"><thead><tr><th scope="col">结构</th><th scope="col">擅长</th><th scope="col">代价</th><th scope="col">典型场景</th></tr></thead><tbody>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table aria-label="B+ 树与 LSM 树的取舍"><thead><tr><th scope="col">结构</th><th scope="col">擅长</th><th scope="col">代价</th><th scope="col">典型场景</th></tr></thead><tbody>
 <tr><td>B+ 树</td><td>读、范围查询（树矮、叶链）</td><td>写入随机、可能页分裂</td><td>关系型数据库索引（OLTP）</td></tr>
 <tr><td>LSM 树</td><td>写入（顺序追加）</td><td>读放大、需要后台合并</td><td>写密集型、时序/日志存储</td></tr>
 </tbody></table></div>
