@@ -62,7 +62,7 @@
 <p>两种结构都保证增删查为 O(log n)，差别在于常数与旋转次数，而不是渐进量级：</p>
 <div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">对比项</th><th scope="col">AVL 树</th><th scope="col">红黑树</th></tr></thead><tbody><tr><td>平衡约束</td><td>每个节点平衡因子 ∈ {−1,0,1}</td><td>颜色规则 1–5</td></tr><tr><td>高度上界</td><td>&lt; 1.44·log₂(n+2)</td><td>≤ 2·log₂(n+1)</td></tr><tr><td>查询</td><td>树高更小，平均更少的比较</td><td>树高略大，但仍为 O(log n)</td></tr><tr><td>插入 / 删除</td><td>更频繁旋转，插入可能一路回溯</td><td>插入≤ 2 次、删除≤ 3 次旋转</td></tr><tr><td>实现复杂度</td><td>旋转逻辑清晰，易推导</td><td>插入 / 删除分支更多</td></tr></tbody></table></div>
 <p>因此工程上常见的直觉是：“读写均衡或写入频繁时用红黑树，查询占绝对主导时可考虑 AVL 类结构”。C++ 的 <code>std::map</code> / <code>std::set</code>、Java 的 <code>TreeMap</code> / <code>TreeSet</code> 常用红黑树实现；具体实现细节应以各标准库文档为准。最重要的认知是：<strong>旋转是 O(1)，但一次修改仍需要 O(log n) 的查找与回溯</strong>。</p></section>
-<section id="limits" class="article-section" aria-labelledby="heading-limits"><span class="section-number">07 / 07</span><h2 id="limits">常见误区与适用边界</h2>
+<section id="limits" class="article-section" aria-labelledby="heading-limits"><span class="section-number">07 / 07</span><h2 id="heading-limits">常见误区与适用边界</h2>
 <ul><li><strong>“平衡树让操作变成 O(1)”</strong>：不成立。平衡只把高度降到对数级，增删查仍是 O(log n)。</li><li><strong>“旋转越多越差”</strong>：单次旋转是 O(1)；真正代价在于沿路径查找和回溯，与旋转次数无关。</li><li><strong>“中序也变得很快”</strong>：输出全部 <em>n</em> 个键至少需要 Ω(n)，中序遍历恒为 O(n)。</li><li><strong>“平衡结构自带有序去重”</strong>：重复键的处理仍是实现约定，必须显式定义。</li></ul>
 <p>另一个实际限制是：平衡树按比较器工作，每次操作都涉及指针追逐，缓存局部性不如稠密数组。若只需按键频繁查找、不要求有序遍历，哈希表通常是更简单的选择。</p>
 <aside class="note"><strong>动手校验</strong><p>建议至少测试：空树、单节点、升序 / 降序插入、含重复键、随机排列后中序是否仍有序、以及平衡因子是否始终在 {−1,0,1}。参考实现与测试位于 <code>examples/balanced_trees.py</code> 与 <code>tests/test_balanced_trees.py</code>。</p></aside></section>
